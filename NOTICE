@@ -1,0 +1,8 @@
+KIF-CMP
+Copyright 2026 Sergei Volkov
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The Swift modules depend on KIF (https://github.com/kif-framework/KIF),
+Copyright 2011-2016 Square, Inc., licensed under the Apache License, Version 2.0.
+KIF is a test-time dependency and is not redistributed in this repository.

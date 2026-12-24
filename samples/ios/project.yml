@@ -1,0 +1,55 @@
+name: KifSample
+options:
+  bundleIdPrefix: io.github.kifcmp.sample
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+packages:
+  KIFCMP:
+    path: ../..
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  KifSampleApp:
+    type: application
+    platform: iOS
+    sources: [KifSampleApp]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.kifcmp.sample.app
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+
+  # Hosted unit tests: the screens run inside the KifSampleApp process.
+  KifSampleAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [KifSampleAppTests]
+    dependencies:
+      - target: KifSampleApp
+      - package: KIFCMP
+        product: KIFCMPSwiftUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.kifcmp.sample.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  KifSampleApp:
+    build:
+      targets:
+        KifSampleApp: all
+        KifSampleAppTests: [test]
+    test:
+      targets:
+        - KifSampleAppTests

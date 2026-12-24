@@ -1,0 +1,492 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		21D59DCE0D2EFC50C4D47233 /* SwiftUILoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5507509C077654FBB124C1D7 /* SwiftUILoginView.swift */; };
+		338D9A78B97BBCAF15E71791 /* LoginDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4747BBA6AA2586CC8C37E54F /* LoginDependencies.swift */; };
+		4D9EB54EC8F4FFF1D39EFE03 /* LoginRobot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F024679D663EDF4446B6FCE3 /* LoginRobot.swift */; };
+		637AC043E9B6C243996DD502 /* SwiftUILoginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 833ECF7D1B87D36ED50946B6 /* SwiftUILoginTests.swift */; };
+		8DC12A799E563AE589D97235 /* ScreenIds.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7BE0B59DD8A138491B02BAD /* ScreenIds.swift */; };
+		8E09D8A43D22C6378AFC1132 /* UIKitLoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E489C37C8694BE5322025E05 /* UIKitLoginViewController.swift */; };
+		92FD3B8200AE46AE88A88D3C /* UIKitLoginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96363D5EC384BFACC3B97468 /* UIKitLoginTests.swift */; };
+		9459AC79DAD7610DA4F9F57A /* KifContracts.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B485344A8772FB73CDFE77 /* KifContracts.swift */; };
+		AD2EBCBBAA86393947B7A08D /* LoginFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = C367FF68BD3FD7EB280631F9 /* LoginFixture.swift */; };
+		CB2D7143FA8104DF03795931 /* SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BED28E8E78492AB4596F24C1 /* SampleApp.swift */; };
+		F67724FCCB42D3D94A194462 /* KIFCMPSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = EE223FA09C72A5BEB41003BF /* KIFCMPSwiftUI */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FA08906BF15209C333F70751 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 87251F9AB236A4636E6524BE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 038E266E7337721064B44CF1;
+			remoteInfo = KifSampleApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		4747BBA6AA2586CC8C37E54F /* LoginDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginDependencies.swift; sourceTree = "<group>"; };
+		5507509C077654FBB124C1D7 /* SwiftUILoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUILoginView.swift; sourceTree = "<group>"; };
+		73208606D59BA6BC435A6381 /* KIF-CMP */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "KIF-CMP"; path = ../..; sourceTree = SOURCE_ROOT; };
+		82F92A0CC015C6BC22DE4FBB /* KifSampleAppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KifSampleAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		833ECF7D1B87D36ED50946B6 /* SwiftUILoginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUILoginTests.swift; sourceTree = "<group>"; };
+		96363D5EC384BFACC3B97468 /* UIKitLoginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIKitLoginTests.swift; sourceTree = "<group>"; };
+		BED28E8E78492AB4596F24C1 /* SampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleApp.swift; sourceTree = "<group>"; };
+		C367FF68BD3FD7EB280631F9 /* LoginFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginFixture.swift; sourceTree = "<group>"; };
+		C7BE0B59DD8A138491B02BAD /* ScreenIds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenIds.swift; sourceTree = "<group>"; };
+		C9B485344A8772FB73CDFE77 /* KifContracts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KifContracts.swift; sourceTree = "<group>"; };
+		DD52983E6E744BD06563310D /* KifSampleApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KifSampleApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E489C37C8694BE5322025E05 /* UIKitLoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIKitLoginViewController.swift; sourceTree = "<group>"; };
+		F024679D663EDF4446B6FCE3 /* LoginRobot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginRobot.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A6C95D9D61B421F710097CDD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F67724FCCB42D3D94A194462 /* KIFCMPSwiftUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		08A9E3624D2F949C08831D80 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				73208606D59BA6BC435A6381 /* KIF-CMP */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		3C2D1EFECD429F51BC683D1E /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				C7BE0B59DD8A138491B02BAD /* ScreenIds.swift */,
+			);
+			path = Generated;
+			sourceTree = "<group>";
+		};
+		803408E1D54B7282D7098DDA = {
+			isa = PBXGroup;
+			children = (
+				F44EF2FBB47EAE9178B1729B /* KifSampleApp */,
+				D9D3F158FF353F274E975045 /* KifSampleAppTests */,
+				08A9E3624D2F949C08831D80 /* Packages */,
+				FE2CFEF5301AE5CF0A9ED6CF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9895E18792E3A5D30EFB0B2A /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				C9B485344A8772FB73CDFE77 /* KifContracts.swift */,
+			);
+			path = Generated;
+			sourceTree = "<group>";
+		};
+		D9D3F158FF353F274E975045 /* KifSampleAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				C367FF68BD3FD7EB280631F9 /* LoginFixture.swift */,
+				F024679D663EDF4446B6FCE3 /* LoginRobot.swift */,
+				833ECF7D1B87D36ED50946B6 /* SwiftUILoginTests.swift */,
+				96363D5EC384BFACC3B97468 /* UIKitLoginTests.swift */,
+				9895E18792E3A5D30EFB0B2A /* Generated */,
+			);
+			path = KifSampleAppTests;
+			sourceTree = "<group>";
+		};
+		F44EF2FBB47EAE9178B1729B /* KifSampleApp */ = {
+			isa = PBXGroup;
+			children = (
+				4747BBA6AA2586CC8C37E54F /* LoginDependencies.swift */,
+				BED28E8E78492AB4596F24C1 /* SampleApp.swift */,
+				5507509C077654FBB124C1D7 /* SwiftUILoginView.swift */,
+				E489C37C8694BE5322025E05 /* UIKitLoginViewController.swift */,
+				3C2D1EFECD429F51BC683D1E /* Generated */,
+			);
+			path = KifSampleApp;
+			sourceTree = "<group>";
+		};
+		FE2CFEF5301AE5CF0A9ED6CF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DD52983E6E744BD06563310D /* KifSampleApp.app */,
+				82F92A0CC015C6BC22DE4FBB /* KifSampleAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		038E266E7337721064B44CF1 /* KifSampleApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F7585EAFF32D9D859A6ED2F5 /* Build configuration list for PBXNativeTarget "KifSampleApp" */;
+			buildPhases = (
+				7C60317C9BF6FC8601D22A7D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KifSampleApp;
+			packageProductDependencies = (
+			);
+			productName = KifSampleApp;
+			productReference = DD52983E6E744BD06563310D /* KifSampleApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BC0D2799CD9D1488605A8501 /* KifSampleAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7FB47818CAB56813834E47B5 /* Build configuration list for PBXNativeTarget "KifSampleAppTests" */;
+			buildPhases = (
+				476F914ACCC66056E8555411 /* Sources */,
+				A6C95D9D61B421F710097CDD /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F4A77E24FCA1237344CA4547 /* PBXTargetDependency */,
+			);
+			name = KifSampleAppTests;
+			packageProductDependencies = (
+				EE223FA09C72A5BEB41003BF /* KIFCMPSwiftUI */,
+			);
+			productName = KifSampleAppTests;
+			productReference = 82F92A0CC015C6BC22DE4FBB /* KifSampleAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		87251F9AB236A4636E6524BE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					038E266E7337721064B44CF1 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					BC0D2799CD9D1488605A8501 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = A427030344FE8145C04760D4 /* Build configuration list for PBXProject "KifSample" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 803408E1D54B7282D7098DDA;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				292B8C81A9EA8CE2CD538C71 /* XCLocalSwiftPackageReference "../.." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FE2CFEF5301AE5CF0A9ED6CF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				038E266E7337721064B44CF1 /* KifSampleApp */,
+				BC0D2799CD9D1488605A8501 /* KifSampleAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		476F914ACCC66056E8555411 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9459AC79DAD7610DA4F9F57A /* KifContracts.swift in Sources */,
+				AD2EBCBBAA86393947B7A08D /* LoginFixture.swift in Sources */,
+				4D9EB54EC8F4FFF1D39EFE03 /* LoginRobot.swift in Sources */,
+				637AC043E9B6C243996DD502 /* SwiftUILoginTests.swift in Sources */,
+				92FD3B8200AE46AE88A88D3C /* UIKitLoginTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C60317C9BF6FC8601D22A7D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				338D9A78B97BBCAF15E71791 /* LoginDependencies.swift in Sources */,
+				CB2D7143FA8104DF03795931 /* SampleApp.swift in Sources */,
+				8DC12A799E563AE589D97235 /* ScreenIds.swift in Sources */,
+				21D59DCE0D2EFC50C4D47233 /* SwiftUILoginView.swift in Sources */,
+				8E09D8A43D22C6378AFC1132 /* UIKitLoginViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F4A77E24FCA1237344CA4547 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 038E266E7337721064B44CF1 /* KifSampleApp */;
+			targetProxy = FA08906BF15209C333F70751 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		152FD936A3A21DBA44E9A8A6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5B822FF0898212EEF13AB94B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.kifcmp.sample.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KifSampleApp.app/KifSampleApp";
+			};
+			name = Release;
+		};
+		75E8C337FBAABCDAF15EC307 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.kifcmp.sample.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KifSampleApp.app/KifSampleApp";
+			};
+			name = Debug;
+		};
+		8CFC3279F97441CDAE2C6B46 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.kifcmp.sample.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8D973D5919D6EEB3769DF35B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D8AE9BC107257B817554E410 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.kifcmp.sample.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7FB47818CAB56813834E47B5 /* Build configuration list for PBXNativeTarget "KifSampleAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				75E8C337FBAABCDAF15EC307 /* Debug */,
+				5B822FF0898212EEF13AB94B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A427030344FE8145C04760D4 /* Build configuration list for PBXProject "KifSample" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D973D5919D6EEB3769DF35B /* Debug */,
+				152FD936A3A21DBA44E9A8A6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F7585EAFF32D9D859A6ED2F5 /* Build configuration list for PBXNativeTarget "KifSampleApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D8AE9BC107257B817554E410 /* Debug */,
+				8CFC3279F97441CDAE2C6B46 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		292B8C81A9EA8CE2CD538C71 /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		EE223FA09C72A5BEB41003BF /* KIFCMPSwiftUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KIFCMPSwiftUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 87251F9AB236A4636E6524BE /* Project object */;
+}

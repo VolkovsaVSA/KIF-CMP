@@ -1,0 +1,46 @@
+# Keep this file in the repository even if a global gitignore hides it
+!.gitignore
+
+# Gradle and Kotlin
+.gradle/
+build/
+.kotlin/
+*.hprof
+
+# Local machine configuration (SDK paths)
+local.properties
+
+# Android
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Signing and publishing secrets
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+*.gpg
+secring.*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xcresult
+DerivedData/
+
+# Swift Package Manager (a library does not pin the versions of its dependencies)
+.build/
+.swiftpm/
+Package.resolved
