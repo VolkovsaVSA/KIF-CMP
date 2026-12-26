@@ -12,9 +12,8 @@ One-time setup, in `~/.gradle/gradle.properties` (never in the repository): `mav
 
    ```bash
    ./gradlew -p kotlin publishToMavenCentral
-   ./gradlew -p gradle-plugin publishToMavenCentral
    ```
 
-4. Check both deployments on <https://central.sonatype.com/publishing/deployments> and press **Publish**.
+4. Check the deployment on <https://central.sonatype.com/publishing/deployments> and press **Publish**.
    **Drop** cancels an upload that is not published yet.
 5. Push the commit and a tag with the same version: Swift Package Manager takes the version from the tag.

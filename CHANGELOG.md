@@ -3,6 +3,19 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [0.2.0] - 2026-12-26
+
+### Removed
+
+- Gradle plugin `io.github.volkovsavsa.kifcmp.contracts`. A list of identifiers in common Kotlin code is already
+  visible from Swift through the KMP framework of the app: use `KifId(LoginTags.shared.SUBMIT)`. Version 0.1.2 of the
+  plugin stays on Maven Central. The API of the Kotlin modules and the Swift package is unchanged.
+
+### Changed
+
+- Guide: what a driver and a robot are, identifiers for Swift-only and Kotlin Multiplatform projects.
+- The iOS sample declares its identifiers in Swift.
+
 ## [0.1.2] - 2026-12-26
 
 ### Added

@@ -42,7 +42,7 @@ final class SwiftUILoginTests: KifTestCase {
         try show(SwiftUILoginView(dependencies: fixture.dependencies))
 
         try driver.tap(KifId("login.recentAccount.bob@example.test"))
-        try driver.assertTextEquals(KifContracts.LoginContract.email, "bob@example.test")
+        try driver.assertTextEquals(LoginKifIds.email, "bob@example.test")
     }
 
     func testSwipeActionThroughAccessibilityHook() throws {

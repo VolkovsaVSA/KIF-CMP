@@ -8,7 +8,7 @@
 
 import UIKit
 
-/// Login screen built with UIKit. Identifiers come from the Kotlin contract (ScreenIds.swift).
+/// Login screen built with UIKit. Identifiers are in LoginIds.swift.
 final class UIKitLoginViewController: UIViewController {
     private let dependencies: LoginDependencies
     private let email = UITextField()
@@ -31,29 +31,29 @@ final class UIKitLoginViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
 
-        email.accessibilityIdentifier = ScreenIds.LoginContract.email
+        email.accessibilityIdentifier = LoginIds.email
         email.placeholder = "Email"
         email.keyboardType = .emailAddress
         email.autocapitalizationType = .none
         email.borderStyle = .roundedRect
 
-        password.accessibilityIdentifier = ScreenIds.LoginContract.password
+        password.accessibilityIdentifier = LoginIds.password
         password.placeholder = "Password"
         password.isSecureTextEntry = true
         password.borderStyle = .roundedRect
 
-        rememberMe.accessibilityIdentifier = ScreenIds.LoginContract.rememberMe
+        rememberMe.accessibilityIdentifier = LoginIds.rememberMe
         let rememberLabel = UILabel()
         rememberLabel.text = "Remember me"
         let rememberRow = UIStackView(arrangedSubviews: [rememberLabel, rememberMe])
 
-        submit.accessibilityIdentifier = ScreenIds.LoginContract.submit
+        submit.accessibilityIdentifier = LoginIds.submit
         submit.setTitle("Sign in", for: .normal)
         submit.isEnabled = false
 
-        greeting.accessibilityIdentifier = ScreenIds.LoginContract.greeting
-        signedInAt.accessibilityIdentifier = ScreenIds.LoginContract.signedInAt
-        error.accessibilityIdentifier = ScreenIds.LoginContract.error
+        greeting.accessibilityIdentifier = LoginIds.greeting
+        signedInAt.accessibilityIdentifier = LoginIds.signedInAt
+        error.accessibilityIdentifier = LoginIds.error
         error.textColor = .systemRed
         [greeting, signedInAt, error].forEach { $0.isHidden = true }
 

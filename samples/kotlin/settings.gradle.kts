@@ -1,6 +1,4 @@
 pluginManagement {
-    // Swift constants generator (io.github.volkovsavsa.kifcmp.contracts).
-    includeBuild("../../gradle-plugin")
     repositories {
         google()
         gradlePluginPortal()

@@ -21,7 +21,6 @@ from other apps and other scenarios that leave the process. KIF-CMP does not rep
 | `kifcmp-espresso` | Android | `KifEspressoDriver`, `runKifViewTest` for Android Views. |
 | `kifcmp-koin` | KMP (JVM, iOS) | `KifOverrides.koin(...)`. |
 | `kifcmp-ktor` | KMP (JVM, iOS) | `KifNetworkStub.asMockEngine()`. |
-| `io.github.volkovsavsa.kifcmp.contracts` | Gradle plugin | Generates Swift identifiers from Kotlin contracts. |
 | `KIFCMPCore` | Swift (iOS) | Swift twin of `kifcmp-core`, plus `URLProtocol` network stub. |
 | `KIFCMPUIKit` | Swift (iOS) | `KifUIKitDriver`, `KifScreenHost`, `KifTestCase` (uses KIF). |
 | `KIFCMPSwiftUI` | Swift (iOS) | Hosting of SwiftUI views for `KifUIKitDriver`. |
@@ -33,7 +32,6 @@ Connect only what you need:
 | Compose Multiplatform or Android Compose screens | `kifcmp-compose` |
 | Android View screens | `kifcmp-espresso` |
 | SwiftUI or UIKit screens | the Swift package |
-| Swift tests, with identifiers declared in Kotlin | the Swift package and the Gradle plugin |
 | Dependencies from Koin, network through Ktor | plus `kifcmp-koin`, `kifcmp-ktor` |
 
 ### Versions
@@ -72,7 +70,9 @@ checks the result. There is no need to walk through the app to reach the screen.
 | UIKit, SwiftUI | Swift | hosted XCTest target | Xcode / `xcodebuild` |
 
 1. **Connect the framework** to test configurations only, see [Installation](#installation).
-2. **Give the element an identifier.** Declare it once in Kotlin and use it on the screen:
+2. **Give the element an identifier.** It is a string, the same on the screen and in the test. A Swift-only project
+   keeps it in Swift and needs no Kotlin: `.accessibilityIdentifier("login.submit")` on the screen,
+   `driver.tap("login.submit")` in the test. In Kotlin:
 
    ```kotlin
    object LoginContract : KifScreenContract("login") {
@@ -81,13 +81,14 @@ checks the result. There is no need to walk through the app to reach the screen.
    Button(modifier = Modifier.testTag(LoginContract.submit.value), ...)
    ```
 
-   For Swift run `./gradlew generateKifSwiftContracts` and use the generated constant:
-   `.accessibilityIdentifier(ScreenIds.LoginContract.submit)`.
+   A Kotlin Multiplatform project can keep one list for both platforms, see
+   [One list for iOS and Android](docs/WRITING_TESTS.md#one-list-for-ios-and-android).
 3. **Replace dependencies** the screen needs (network, storage, time, navigation) with fakes. In Kotlin pass
    `overrides = { ... }`; in Swift call `overrides.replace(...)` **before** `show(...)`. If the screen takes
    its dependencies as parameters, just pass the fakes.
 4. **Show the screen:** `setContent { Screen() }` in Kotlin, `try show(Screen())` in Swift.
-5. **Act and check** with `driver`:
+5. **Act and check** with `driver`, the "user" inside the test: it finds elements, taps, types and looks at the
+   result. It is ready once the screen is shown:
 
    | Purpose | Commands |
    | --- | --- |
@@ -97,7 +98,8 @@ checks the result. There is no need to walk through the app to reach the screen.
 
    Do not add sleeps: every command waits by itself, 5 seconds by default.
 6. **Run the test**, see [Running tests](#running-tests).
-7. **Extract a robot** when several tests repeat the same steps:
+7. **Extract a robot** when several tests repeat the same steps. A robot is your own class that combines small
+   `driver` commands into a step such as "sign in":
 
    ```kotlin
    class LoginRobot(driver: KifDriver) : KifRobot<LoginContract>(driver, LoginContract) {
@@ -117,9 +119,9 @@ the identifiers displayed at that moment.
 ## Architecture
 
 ```
-            Kotlin contract (KifScreenContract / const val ids)
+              Identifiers: the same strings on the screen and in the test
                  |                                  |
-       testTag / view tag                 Gradle plugin -> Swift KifId constants
+       testTag / view tag                 accessibilityIdentifier
                  |                                  |
  Robot (Kotlin, KifRobot)                  Robot (Swift, KifRobot)
                  |                                  |
@@ -135,8 +137,8 @@ KifComposeDriver   KifEspressoDriver          KifUIKitDriver
 `*` Compose Multiplatform screens on iOS are tested with `runKifComposeTest` in `iosSimulatorArm64Test`.
 Driving a `ComposeUIViewController` through `KifUIKitDriver` is not verified yet.
 
-Kotlin and Swift do not share source code, so the robot layer exists once per language. The identifiers
-are shared: they are declared once in Kotlin and generated for Swift.
+Kotlin and Swift do not share source code, so the robot layer exists once per language. The identifiers can be
+shared through the KMP framework of the app.
 
 ### Screen contract
 
@@ -152,8 +154,8 @@ Screens use the identifiers: `Modifier.testTag(LoginContract.email.value)` in Co
 `view.tag = LoginContract.email.value` (or `android:id="@+id/..."`) for Views,
 `.accessibilityIdentifier(...)` in UIKit and SwiftUI.
 
-Projects that already keep identifiers in Kotlin objects with `const val` (for Appium, for example) can use
-them as they are: the Swift generator reads both styles.
+`KifScreenContract` is optional. Projects that already keep identifiers as `const val` strings (for Appium, for
+example) can use them as they are: `KifId(Tags.SUBMIT)`.
 
 ### Waiting rules
 
@@ -196,7 +198,7 @@ the fakes (see the samples).
 
 | Part | Where it comes from |
 | --- | --- |
-| Kotlin modules and the Gradle plugin | Maven Central |
+| Kotlin modules | Maven Central |
 | Swift package | Swift Package Manager, by the Git URL |
 
 ### Gradle
@@ -207,8 +209,8 @@ Test dependencies:
 kotlin {
     sourceSets {
         commonTest.dependencies {
-            implementation("io.github.volkovsavsa.kifcmp:kifcmp-compose:0.1.2")
-            implementation("io.github.volkovsavsa.kifcmp:kifcmp-koin:0.1.2")   // optional
+            implementation("io.github.volkovsavsa.kifcmp:kifcmp-compose:0.2.0")
+            implementation("io.github.volkovsavsa.kifcmp:kifcmp-koin:0.2.0")   // optional
         }
         androidUnitTest.dependencies {
             implementation("org.robolectric:robolectric:4.18.1")        // optional local mode
@@ -223,50 +225,23 @@ android {
 ```
 
 For an Android module without Compose Multiplatform:
-`androidTestImplementation("io.github.volkovsavsa.kifcmp:kifcmp-compose:0.1.2")`.
+`androidTestImplementation("io.github.volkovsavsa.kifcmp:kifcmp-compose:0.2.0")`.
 
-For Android Views: `androidTestImplementation("io.github.volkovsavsa.kifcmp:kifcmp-espresso:0.1.2")`.
+For Android Views: `androidTestImplementation("io.github.volkovsavsa.kifcmp:kifcmp-espresso:0.2.0")`.
 
-The build needs `mavenCentral()` in `dependencyResolutionManagement`, and also in `pluginManagement` when it
-uses the Swift identifiers generator.
+The build needs `mavenCentral()` in `dependencyResolutionManagement`.
 
 To work with a checkout of the framework instead of the published version, add to `settings.gradle.kts`:
 
 ```kotlin
-pluginManagement {
-    includeBuild("../KIF-CMP/gradle-plugin")
-}
 includeBuild("../KIF-CMP/kotlin")               // substitutes io.github.volkovsavsa.kifcmp:*
 ```
 
 ### Swift Package Manager
 
-Add the package `https://github.com/VolkovsaVSA/KIF-CMP` (version `0.1.2`) to the Xcode project and link
+Add the package `https://github.com/VolkovsaVSA/KIF-CMP` (version `0.2.0`) to the Xcode project and link
 `KIFCMPSwiftUI` or `KIFCMPUIKit` **only to a unit test target that has a host application** (`TEST_HOST`).
 Never link them to the app target: KIF uses private API and links XCTest.
-
-### Swift identifiers
-
-Optional. The Gradle plugin reads the identifiers declared in Kotlin and writes a Swift file with the same
-constants, so that both platforms use one list. It is a build tool, similar to R.swift: tests never call it, and
-it is published separately from the framework. Projects without Swift tests do not need it.
-
-```kotlin
-plugins { id("io.github.volkovsavsa.kifcmp.contracts") version "0.1.2" }
-
-kifContracts {
-    sources.from("src/commonMain/kotlin/com/example/LoginContract.kt")
-    swift("tests") { file.set(rootProject.file("iosApp/AppTests/Generated/KifContracts.swift")) }
-    swift("app") {                                  // optional: plain strings for app code
-        file.set(rootProject.file("iosApp/App/Generated/ScreenIds.swift"))
-        idType.set("String")
-        rootName.set("ScreenIds")
-    }
-}
-```
-
-Run `./gradlew generateKifSwiftContracts` after changing the identifiers and add the generated file to the test
-target once. Identifier values must be string literals.
 
 ## First test for each kind of screen
 
@@ -314,15 +289,17 @@ when it is shared between `test` and `androidTest`.
 
 ### UIKit screen
 
+`Ids` is an enum of the test with `KifId` constants, see [Identifiers](docs/WRITING_TESTS.md#2-identifiers).
+
 ```swift
 final class LoginTests: KifTestCase {
     func testSignsIn() throws {
         overrides.network(stub)
         try show(LoginViewController())
 
-        try driver.typeText("ann@example.test", into: KifContracts.LoginContract.email)
-        try driver.tap(KifContracts.LoginContract.submit)
-        try driver.assertTextEquals(KifContracts.LoginContract.greeting, "Welcome, Ann")
+        try driver.typeText("ann@example.test", into: Ids.email)
+        try driver.tap(Ids.submit)
+        try driver.assertTextEquals(Ids.greeting, "Welcome, Ann")
     }
 }
 ```
@@ -335,9 +312,9 @@ import KIFCMPSwiftUI
 final class SwiftUILoginTests: KifTestCase {
     func testSignsIn() throws {
         try show(LoginView(model: model))
-        try driver.typeText("ann@example.test", into: KifContracts.LoginContract.email)
-        try driver.tap(KifContracts.LoginContract.submit)
-        try driver.assertTextEquals(KifContracts.LoginContract.greeting, "Welcome, Ann")
+        try driver.typeText("ann@example.test", into: Ids.email)
+        try driver.tap(Ids.submit)
+        try driver.assertTextEquals(Ids.greeting, "Welcome, Ann")
     }
 }
 ```
@@ -384,7 +361,6 @@ them on CI for every pull request and locally on demand.
 | --- | --- |
 | Self-tests (JVM, iOS, Robolectric) | `./gradlew -p kotlin jvmTest iosSimulatorArm64Test :kifcmp-compose:testDebugUnitTest` |
 | Self-tests on a device | `./gradlew -p kotlin :kifcmp-compose:connectedDebugAndroidTest` |
-| Generator tests | `./gradlew -p gradle-plugin test` |
 | Swift core tests | `xcodebuild test -scheme KIFCMP-Package -destination 'platform=iOS Simulator,name=iPhone 17'` |
 | Compose sample on iOS | `./gradlew -p samples/kotlin :sample-shared:iosSimulatorArm64Test` |
 | Compose sample, Robolectric | `./gradlew -p samples/kotlin :sample-shared:testDebugUnitTest` |

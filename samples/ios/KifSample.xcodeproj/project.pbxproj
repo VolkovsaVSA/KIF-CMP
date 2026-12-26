@@ -7,15 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2060F4D773BA544AD0AE202C /* LoginIds.swift in Sources */ = {isa = PBXBuildFile; fileRef = BADF9C3626DF9CBECAED7D1B /* LoginIds.swift */; };
 		21D59DCE0D2EFC50C4D47233 /* SwiftUILoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5507509C077654FBB124C1D7 /* SwiftUILoginView.swift */; };
 		28253244FF00506B0A8F7CD1 /* CookbookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03947AF678F1A915EF2E234B /* CookbookTests.swift */; };
 		338D9A78B97BBCAF15E71791 /* LoginDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4747BBA6AA2586CC8C37E54F /* LoginDependencies.swift */; };
 		4D9EB54EC8F4FFF1D39EFE03 /* LoginRobot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F024679D663EDF4446B6FCE3 /* LoginRobot.swift */; };
+		620B029941F4F906C97BFA34 /* LoginKifIds.swift in Sources */ = {isa = PBXBuildFile; fileRef = B282EB1CF69D51D941B230E6 /* LoginKifIds.swift */; };
 		637AC043E9B6C243996DD502 /* SwiftUILoginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 833ECF7D1B87D36ED50946B6 /* SwiftUILoginTests.swift */; };
-		8DC12A799E563AE589D97235 /* ScreenIds.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7BE0B59DD8A138491B02BAD /* ScreenIds.swift */; };
 		8E09D8A43D22C6378AFC1132 /* UIKitLoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E489C37C8694BE5322025E05 /* UIKitLoginViewController.swift */; };
 		92FD3B8200AE46AE88A88D3C /* UIKitLoginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96363D5EC384BFACC3B97468 /* UIKitLoginTests.swift */; };
-		9459AC79DAD7610DA4F9F57A /* KifContracts.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B485344A8772FB73CDFE77 /* KifContracts.swift */; };
 		AD2EBCBBAA86393947B7A08D /* LoginFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = C367FF68BD3FD7EB280631F9 /* LoginFixture.swift */; };
 		CB2D7143FA8104DF03795931 /* SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BED28E8E78492AB4596F24C1 /* SampleApp.swift */; };
 		F67724FCCB42D3D94A194462 /* KIFCMPSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = EE223FA09C72A5BEB41003BF /* KIFCMPSwiftUI */; };
@@ -39,10 +39,10 @@
 		82F92A0CC015C6BC22DE4FBB /* KifSampleAppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KifSampleAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		833ECF7D1B87D36ED50946B6 /* SwiftUILoginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUILoginTests.swift; sourceTree = "<group>"; };
 		96363D5EC384BFACC3B97468 /* UIKitLoginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIKitLoginTests.swift; sourceTree = "<group>"; };
+		B282EB1CF69D51D941B230E6 /* LoginKifIds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginKifIds.swift; sourceTree = "<group>"; };
+		BADF9C3626DF9CBECAED7D1B /* LoginIds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginIds.swift; sourceTree = "<group>"; };
 		BED28E8E78492AB4596F24C1 /* SampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleApp.swift; sourceTree = "<group>"; };
 		C367FF68BD3FD7EB280631F9 /* LoginFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginFixture.swift; sourceTree = "<group>"; };
-		C7BE0B59DD8A138491B02BAD /* ScreenIds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenIds.swift; sourceTree = "<group>"; };
-		C9B485344A8772FB73CDFE77 /* KifContracts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KifContracts.swift; sourceTree = "<group>"; };
 		DD52983E6E744BD06563310D /* KifSampleApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KifSampleApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E489C37C8694BE5322025E05 /* UIKitLoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIKitLoginViewController.swift; sourceTree = "<group>"; };
 		F024679D663EDF4446B6FCE3 /* LoginRobot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginRobot.swift; sourceTree = "<group>"; };
@@ -68,14 +68,6 @@
 			name = Packages;
 			sourceTree = "<group>";
 		};
-		3C2D1EFECD429F51BC683D1E /* Generated */ = {
-			isa = PBXGroup;
-			children = (
-				C7BE0B59DD8A138491B02BAD /* ScreenIds.swift */,
-			);
-			path = Generated;
-			sourceTree = "<group>";
-		};
 		803408E1D54B7282D7098DDA = {
 			isa = PBXGroup;
 			children = (
@@ -86,23 +78,15 @@
 			);
 			sourceTree = "<group>";
 		};
-		9895E18792E3A5D30EFB0B2A /* Generated */ = {
-			isa = PBXGroup;
-			children = (
-				C9B485344A8772FB73CDFE77 /* KifContracts.swift */,
-			);
-			path = Generated;
-			sourceTree = "<group>";
-		};
 		D9D3F158FF353F274E975045 /* KifSampleAppTests */ = {
 			isa = PBXGroup;
 			children = (
 				03947AF678F1A915EF2E234B /* CookbookTests.swift */,
 				C367FF68BD3FD7EB280631F9 /* LoginFixture.swift */,
+				B282EB1CF69D51D941B230E6 /* LoginKifIds.swift */,
 				F024679D663EDF4446B6FCE3 /* LoginRobot.swift */,
 				833ECF7D1B87D36ED50946B6 /* SwiftUILoginTests.swift */,
 				96363D5EC384BFACC3B97468 /* UIKitLoginTests.swift */,
-				9895E18792E3A5D30EFB0B2A /* Generated */,
 			);
 			path = KifSampleAppTests;
 			sourceTree = "<group>";
@@ -111,10 +95,10 @@
 			isa = PBXGroup;
 			children = (
 				4747BBA6AA2586CC8C37E54F /* LoginDependencies.swift */,
+				BADF9C3626DF9CBECAED7D1B /* LoginIds.swift */,
 				BED28E8E78492AB4596F24C1 /* SampleApp.swift */,
 				5507509C077654FBB124C1D7 /* SwiftUILoginView.swift */,
 				E489C37C8694BE5322025E05 /* UIKitLoginViewController.swift */,
-				3C2D1EFECD429F51BC683D1E /* Generated */,
 			);
 			path = KifSampleApp;
 			sourceTree = "<group>";
@@ -216,8 +200,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				28253244FF00506B0A8F7CD1 /* CookbookTests.swift in Sources */,
-				9459AC79DAD7610DA4F9F57A /* KifContracts.swift in Sources */,
 				AD2EBCBBAA86393947B7A08D /* LoginFixture.swift in Sources */,
+				620B029941F4F906C97BFA34 /* LoginKifIds.swift in Sources */,
 				4D9EB54EC8F4FFF1D39EFE03 /* LoginRobot.swift in Sources */,
 				637AC043E9B6C243996DD502 /* SwiftUILoginTests.swift in Sources */,
 				92FD3B8200AE46AE88A88D3C /* UIKitLoginTests.swift in Sources */,
@@ -229,8 +213,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				338D9A78B97BBCAF15E71791 /* LoginDependencies.swift in Sources */,
+				2060F4D773BA544AD0AE202C /* LoginIds.swift in Sources */,
 				CB2D7143FA8104DF03795931 /* SampleApp.swift in Sources */,
-				8DC12A799E563AE589D97235 /* ScreenIds.swift in Sources */,
 				21D59DCE0D2EFC50C4D47233 /* SwiftUILoginView.swift in Sources */,
 				8E09D8A43D22C6378AFC1132 /* UIKitLoginViewController.swift in Sources */,
 			);

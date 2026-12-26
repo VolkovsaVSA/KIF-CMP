@@ -1,8 +1,7 @@
 package io.github.kifcmp.contract
 
 /**
- * Identifiers of one screen, declared once and shared by the screen, its robots and the
- * generated Swift constants.
+ * Identifiers of one screen, declared once and shared by the screen, its tests and robots.
  *
  * ```
  * object LoginContract : KifScreenContract("login") {
@@ -12,8 +11,8 @@ package io.github.kifcmp.contract
  * }
  * ```
  *
- * The Swift generator reads declarations as text, so arguments of [id], [exactId] and the
- * constructor must be string literals.
+ * Optional: plain `const val` strings wrapped in [KifId] work as well. Prefer them for a list that
+ * Swift tests read through a shared KMP framework.
  */
 public abstract class KifScreenContract(
     public val screenName: String,

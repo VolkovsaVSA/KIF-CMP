@@ -8,9 +8,9 @@
 
 import KIFCMPCore
 
-/// Swift twin of the Kotlin `LoginRobot`: same steps, same identifiers (generated KifContracts).
+/// Swift twin of the Kotlin `LoginRobot`: same steps, same identifiers.
 final class LoginRobot: KifRobot {
-    private typealias Screen = KifContracts.LoginContract
+    private typealias Screen = LoginKifIds
 
     @discardableResult
     func assertShown() throws -> Self {

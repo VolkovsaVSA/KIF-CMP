@@ -9,8 +9,7 @@
 import Foundation
 
 /// Stable identifier of a UI element: `accessibilityIdentifier` on iOS, `testTag` in Compose.
-/// Generate the constants from Kotlin contracts with the `io.github.volkovsavsa.kifcmp.contracts`
-/// Gradle plugin, or write them by hand.
+/// Create it from a string of the app, `KifId(LoginIds.submit)`, or pass a string literal.
 public struct KifId: Hashable, CustomStringConvertible, ExpressibleByStringLiteral {
     public let value: String
 

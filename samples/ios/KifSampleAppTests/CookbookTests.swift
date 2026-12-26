@@ -20,6 +20,10 @@ private enum Ids {
     static func row(_ id: Int) -> KifId { KifId("cookbook.row.\(id)") }
 }
 
+private enum PlainIds {
+    static let submit = "login.submit"
+}
+
 /// Recipes of docs/WRITING_TESTS.md. Every snippet of the Swift part of the guide is run here.
 final class CookbookTests: KifTestCase {
     /// Timeout of every command in this class.
@@ -32,6 +36,15 @@ final class CookbookTests: KifTestCase {
         try driver.assertTextEquals(Ids.sheetTitle, "Sheet")
         try driver.tap(Ids.close)
         try driver.assertNotVisible(Ids.sheetTitle)
+    }
+
+    /// Swift-only project: identifiers are plain strings, without Kotlin and generated files.
+    func testPlainStringIdentifiers() throws {
+        try show(Button("Sign in") {}.accessibilityIdentifier(PlainIds.submit))
+
+        try driver.tap(KifId(PlainIds.submit))
+        try driver.tap("login.submit")
+        try driver.assertTextEquals("login.submit", "Sign in")
     }
 
     func testNavigationPush() throws {
@@ -57,7 +70,7 @@ final class CookbookTests: KifTestCase {
             KifNetworkStub.Response(body: #"{"name":"Ann","token":"t"}"#, delay: 0.7)
         }
         try show(UIKitLoginViewController(dependencies: fixture.dependencies))
-        typealias Screen = KifContracts.LoginContract
+        typealias Screen = LoginKifIds
 
         try driver.typeText("ann@example.test", into: Screen.email)
         try driver.typeText("secret", into: Screen.password)

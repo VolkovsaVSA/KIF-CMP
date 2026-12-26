@@ -18,6 +18,31 @@
 9. [Что и как проверять](#9-что-и-как-проверять)
 10. [Если тест упал](#10-если-тест-упал)
 
+## Основные понятия
+
+**`driver` — это «пользователь» внутри теста.** Он делает то же, что человек с телефоном: находит элемент на экране,
+нажимает, вводит текст и смотрит, что появилось. Тест командует, `driver` выполняет:
+
+```kotlin
+driver.tap(submit)                       // «нажми кнопку»
+driver.assertTextEquals(error, "...")    // «посмотри, что там написано»
+```
+
+Создавать `driver` не нужно: он готов, как только экран показан. Внутри он разный (для Compose, Android View и iOS),
+но команды везде одни и те же.
+
+**Идентификатор — имя элемента**, по которому `driver` его находит. Например, `"login.submit"`.
+
+**Заглушка — ненастоящий сервер или хранилище.** Отвечает то, что вы ей велели, поэтому тест не зависит от сети.
+
+**Robot — ваш класс с готовыми шагами.** `driver` умеет мелкие действия: нажать, ввести. Robot складывает их в
+понятный шаг: «войти с такой-то почтой и паролем». Он не обязателен, см. [раздел 7](#7-robot-общие-шаги).
+
+| | Кто пишет | Что умеет | Пример |
+| --- | --- | --- | --- |
+| `driver` | уже есть во фреймворке | одно действие на любом экране | `driver.tap(submit)` |
+| Robot | вы, для своего экрана | шаг из нескольких действий | `robot.signIn(email, password)` |
+
 ## 1. Из чего состоит тест
 
 В каждом тесте четыре шага: **подменить** зависимости, **показать** экран, **сделать** действие,
@@ -45,11 +70,17 @@ Swift (SwiftUI и UIKit):
 
 ```swift
 import KIFCMPSwiftUI
+@testable import MyApp
 import XCTest
 
-final class LoginTests: KifTestCase {
-    private typealias Ids = KifContracts.LoginContract
+enum Ids {                                          // идентификаторы, см. раздел 2
+    static let email = KifId(LoginIds.email)
+    static let password = KifId(LoginIds.password)
+    static let submit = KifId(LoginIds.submit)
+    static let error = KifId(LoginIds.error)
+}
 
+final class LoginTests: KifTestCase {
     func testWrongPasswordShowsError() throws {
         let fixture = LoginFixture()                                        // 1. подменить
         try show(SwiftUILoginView(dependencies: fixture.dependencies))      // 2. показать
@@ -75,19 +106,70 @@ final class LoginTests: KifTestCase {
 | Android View | `view.tag = LoginContract.submit.value` или `android:id="@+id/..."` |
 | SwiftUI, UIKit | `.accessibilityIdentifier(...)` / `view.accessibilityIdentifier = ...` |
 
-Объявляют идентификаторы один раз, в Kotlin:
+Идентификатор — это просто строка. Важно одно: на экране и в тесте она должна быть **одинаковой**. Где её
+хранить, зависит от проекта.
+
+| Проект | Где хранить идентификаторы |
+| --- | --- |
+| Только Swift | В Swift. Kotlin и Gradle не нужны |
+| Только Android или Compose | В Kotlin |
+| Kotlin Multiplatform, iOS и Android | В общем коде на Kotlin, [один список на двоих](#общий-список-для-ios-и-android) |
+
+### Только Swift
+
+```swift
+// Код приложения: обычные строки, фреймворк здесь не нужен
+enum LoginIds {
+    static let submit = "login.submit"
+}
+
+Button("Sign in") { ... }
+    .accessibilityIdentifier(LoginIds.submit)
+```
+
+```swift
+// Код тестов
+@testable import MyApp
+
+try driver.tap(KifId(LoginIds.submit))
+try driver.tap("login.submit")            // то же самое: можно передать и строку
+```
+
+### Kotlin
 
 ```kotlin
 object LoginContract : KifScreenContract("login") {
-    val submit = id("submit")        // "login.submit"
-    val title = exactId("TITLE")     // "TITLE", если идентификатор уже есть в приложении
+    val submit = id("submit")        // "login.submit": имя экрана добавляется само
+    val title = exactId("TITLE")     // "TITLE": строка берётся как есть
 }
 ```
 
-В тесте можно создать и отдельный идентификатор: `KifId("login.submit")`. В Swift достаточно строки:
-`let submit: KifId = "login.submit"`.
+`KifScreenContract` тоже не обязателен: подойдут обычные константы, `KifId(Tags.SUBMIT)` или `KifId("login.submit")`.
 
-Правила:
+### Общий список для iOS и Android
+
+Идентификаторы на элементы ставят руками на обеих платформах, но сам список строк можно сделать общим. В проекте на
+Kotlin Multiplatform держите его в общем коде как `const val`:
+
+```kotlin
+object LoginTags {
+    const val SUBMIT = "login.submit"
+}
+```
+
+Если этот код входит во фреймворк, который использует iOS-приложение, Swift видит тот же список:
+
+```swift
+import shared                                        // KMP-фреймворк вашего приложения
+
+enum Ids {
+    static let submit = KifId(LoginTags.shared.SUBMIT)
+}
+```
+
+Если строку в Kotlin переименуют или удалят, Swift-тест не соберётся, поэтому списки не разойдутся.
+
+### Правила
 
 - Идентификатор **уникален** среди видимых элементов. Если таких элементов два, команда завершится ошибкой.
 - Метку ставят **на сам элемент**: на кнопку, поле, переключатель, а не на контейнер вокруг него.
@@ -242,7 +324,27 @@ try show(MyView())
 
 ## 7. Robot: общие шаги
 
-Когда одни и те же шаги повторяются в нескольких тестах, вынесите их в класс. Тест станет похож на сценарий:
+Robot — обычный класс, который вы пишете для одного экрана. К настоящим роботам он отношения не имеет: так называют
+приём, когда шаги пользователя собирают в одном месте.
+
+**Без robot** каждый тест логина повторяет одни и те же строки:
+
+```kotlin
+driver.typeText(LoginContract.email, "ann@example.test")
+driver.typeText(LoginContract.password, "wrong")
+driver.tap(LoginContract.submit)
+driver.assertTextEquals(LoginContract.error, "Wrong email or password")
+```
+
+**С robot** остаётся одна строка, и она читается как сценарий:
+
+```kotlin
+LoginRobot(driver).signIn("ann@example.test", "wrong").assertError("Wrong email or password")
+```
+
+Если экран изменится, например добавится галочка «Согласен», вы поправите один robot, а не все тесты.
+
+Как его написать. `apply` в Kotlin и `return self` в Swift нужны, чтобы шаги можно было писать цепочкой:
 
 ```kotlin
 class LoginRobot(driver: KifDriver) : KifRobot<LoginContract>(driver, LoginContract) {
@@ -254,14 +356,10 @@ class LoginRobot(driver: KifDriver) : KifRobot<LoginContract>(driver, LoginContr
 
     fun assertError(text: String) = apply { driver.assertTextEquals(screen.error, text) }
 }
-
-LoginRobot(driver).signIn("ann@example.test", "wrong").assertError("Wrong email or password")
 ```
 
 ```swift
 final class LoginRobot: KifRobot {
-    private typealias Ids = KifContracts.LoginContract
-
     @discardableResult
     func signIn(email: String, password: String) throws -> Self {
         try driver.typeText(email, into: Ids.email)
@@ -274,7 +372,8 @@ final class LoginRobot: KifRobot {
 try LoginRobot(driver: driver).signIn(email: "ann@example.test", password: "wrong")
 ```
 
-Для одного-двух тестов robot не нужен.
+**Когда нужен:** одни и те же шаги повторяются в трёх и более тестах. Для одного-двух тестов пишите команды `driver`
+прямо в тесте.
 
 ## 8. Готовые приёмы
 

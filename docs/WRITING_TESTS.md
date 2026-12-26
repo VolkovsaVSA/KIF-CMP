@@ -18,6 +18,31 @@ The recipes of section 8 run as real tests:
 9. [What to check and how](#9-what-to-check-and-how)
 10. [When a test fails](#10-when-a-test-fails)
 
+## Key terms
+
+**`driver` is the "user" inside the test.** It does what a person with a phone does: finds an element on the screen,
+taps, types and looks at what appeared. The test gives orders, `driver` carries them out:
+
+```kotlin
+driver.tap(submit)                       // "tap the button"
+driver.assertTextEquals(error, "...")    // "look at what it says"
+```
+
+There is no need to create a `driver`: it is ready once the screen is shown. Inside it differs (Compose, Android View,
+iOS), but the commands are the same everywhere.
+
+**An identifier is the name of an element**, used by `driver` to find it. For example, `"login.submit"`.
+
+**A fake is a pretend server or storage.** It answers what you told it to, so the test does not depend on the network.
+
+**A robot is your own class with ready-made steps.** `driver` knows small actions: tap, type. A robot combines them into
+a meaningful step: "sign in with this email and password". It is optional, see [section 7](#7-robots-shared-steps).
+
+| | Who writes it | What it can do | Example |
+| --- | --- | --- | --- |
+| `driver` | comes with the framework | one action on any screen | `driver.tap(submit)` |
+| Robot | you, for your screen | a step made of several actions | `robot.signIn(email, password)` |
+
 ## 1. Anatomy of a test
 
 Every test has four steps: **replace** dependencies, **show** the screen, **act**, **check** the result.
@@ -44,11 +69,17 @@ Swift (SwiftUI and UIKit):
 
 ```swift
 import KIFCMPSwiftUI
+@testable import MyApp
 import XCTest
 
-final class LoginTests: KifTestCase {
-    private typealias Ids = KifContracts.LoginContract
+enum Ids {                                          // identifiers, see section 2
+    static let email = KifId(LoginIds.email)
+    static let password = KifId(LoginIds.password)
+    static let submit = KifId(LoginIds.submit)
+    static let error = KifId(LoginIds.error)
+}
 
+final class LoginTests: KifTestCase {
     func testWrongPasswordShowsError() throws {
         let fixture = LoginFixture()                                        // 1. replace
         try show(SwiftUILoginView(dependencies: fixture.dependencies))      // 2. show
@@ -74,19 +105,70 @@ A test finds an element by its identifier. If the element has none, mark it on t
 | Android View | `view.tag = LoginContract.submit.value` or `android:id="@+id/..."` |
 | SwiftUI, UIKit | `.accessibilityIdentifier(...)` / `view.accessibilityIdentifier = ...` |
 
-Identifiers are declared once, in Kotlin:
+An identifier is just a string. One thing matters: it must be **the same** on the screen and in the test. Where to
+keep it depends on the project.
+
+| Project | Where to keep identifiers |
+| --- | --- |
+| Swift only | In Swift. No Kotlin, no Gradle |
+| Android or Compose only | In Kotlin |
+| Kotlin Multiplatform, iOS and Android | In common Kotlin code, [one list for both](#one-list-for-ios-and-android) |
+
+### Swift only
+
+```swift
+// App target: plain strings, no dependency on the framework
+enum LoginIds {
+    static let submit = "login.submit"
+}
+
+Button("Sign in") { ... }
+    .accessibilityIdentifier(LoginIds.submit)
+```
+
+```swift
+// Test target
+@testable import MyApp
+
+try driver.tap(KifId(LoginIds.submit))
+try driver.tap("login.submit")            // the same: a string literal is enough
+```
+
+### Kotlin
 
 ```kotlin
 object LoginContract : KifScreenContract("login") {
-    val submit = id("submit")        // "login.submit"
-    val title = exactId("TITLE")     // "TITLE", if the app already has this identifier
+    val submit = id("submit")        // "login.submit": the screen name is added automatically
+    val title = exactId("TITLE")     // "TITLE": the string is used as is
 }
 ```
 
-A test can also create a single identifier: `KifId("login.submit")`. In Swift a string is enough:
-`let submit: KifId = "login.submit"`.
+`KifScreenContract` is optional too: plain constants work, `KifId(Tags.SUBMIT)` or `KifId("login.submit")`.
 
-Rules:
+### One list for iOS and Android
+
+Identifiers are put on the elements by hand on both platforms, but the list of strings can be shared. In a Kotlin
+Multiplatform project keep it in common code as `const val` strings:
+
+```kotlin
+object LoginTags {
+    const val SUBMIT = "login.submit"
+}
+```
+
+If this code is part of the framework that the iOS app uses, Swift sees the same list:
+
+```swift
+import shared                                        // the KMP framework of your app
+
+enum Ids {
+    static let submit = KifId(LoginTags.shared.SUBMIT)
+}
+```
+
+When a string is renamed or removed in Kotlin, the Swift test does not compile, so the lists cannot diverge.
+
+### Rules
 
 - An identifier is **unique** among displayed elements. With two such elements the command fails.
 - Mark **the element itself**: the button, field or switch, not the container around it.
@@ -242,7 +324,27 @@ To connect the network: `HttpClient(stub.asMockEngine())` in Ktor; in Swift `ove
 
 ## 7. Robots: shared steps
 
-When several tests repeat the same steps, move them to a class. The test then reads like a scenario:
+A robot is a plain class that you write for one screen. The name is a common term for keeping the user's steps in one
+place.
+
+**Without a robot** every login test repeats the same lines:
+
+```kotlin
+driver.typeText(LoginContract.email, "ann@example.test")
+driver.typeText(LoginContract.password, "wrong")
+driver.tap(LoginContract.submit)
+driver.assertTextEquals(LoginContract.error, "Wrong email or password")
+```
+
+**With a robot** there is one line, and it reads like a scenario:
+
+```kotlin
+LoginRobot(driver).signIn("ann@example.test", "wrong").assertError("Wrong email or password")
+```
+
+When the screen changes, for example gets an "I agree" checkbox, you fix one robot instead of every test.
+
+How to write it. `apply` in Kotlin and `return self` in Swift let you chain the steps:
 
 ```kotlin
 class LoginRobot(driver: KifDriver) : KifRobot<LoginContract>(driver, LoginContract) {
@@ -254,14 +356,10 @@ class LoginRobot(driver: KifDriver) : KifRobot<LoginContract>(driver, LoginContr
 
     fun assertError(text: String) = apply { driver.assertTextEquals(screen.error, text) }
 }
-
-LoginRobot(driver).signIn("ann@example.test", "wrong").assertError("Wrong email or password")
 ```
 
 ```swift
 final class LoginRobot: KifRobot {
-    private typealias Ids = KifContracts.LoginContract
-
     @discardableResult
     func signIn(email: String, password: String) throws -> Self {
         try driver.typeText(email, into: Ids.email)
@@ -274,7 +372,8 @@ final class LoginRobot: KifRobot {
 try LoginRobot(driver: driver).signIn(email: "ann@example.test", password: "wrong")
 ```
 
-One or two tests do not need a robot.
+**When you need it:** three or more tests repeat the same steps. For one or two tests write `driver` commands right in the
+test.
 
 ## 8. Recipes
 

@@ -44,12 +44,12 @@ final class UIKitLoginTests: KifTestCase {
 
     func testReplaceAndClearText() throws {
         try show(UIKitLoginViewController(dependencies: fixture.dependencies))
-        let email = KifContracts.LoginContract.email
+        let email = LoginKifIds.email
 
         try driver.typeText("first@example.test", into: email)
         try driver.replaceText("second@example.test", in: email)
         try driver.assertTextEquals(email, "second@example.test")
         try driver.clearText(in: email)
-        try driver.assertEnabled(KifContracts.LoginContract.submit, false)
+        try driver.assertEnabled(LoginKifIds.submit, false)
     }
 }

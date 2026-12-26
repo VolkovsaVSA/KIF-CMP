@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-/// Login screen built with SwiftUI. Identifiers come from the Kotlin contract (ScreenIds.swift).
+/// Login screen built with SwiftUI. Identifiers are in LoginIds.swift.
 struct SwiftUILoginView: View {
     let dependencies: LoginDependencies
     @State private var email = ""
@@ -24,11 +24,11 @@ struct SwiftUILoginView: View {
                 TextField("Email", text: $email)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.emailAddress)
-                    .accessibilityIdentifier(ScreenIds.LoginContract.email)
+                    .accessibilityIdentifier(LoginIds.email)
                 SecureField("Password", text: $password)
-                    .accessibilityIdentifier(ScreenIds.LoginContract.password)
+                    .accessibilityIdentifier(LoginIds.password)
                 Toggle("Remember me", isOn: $rememberMe)
-                    .accessibilityIdentifier(ScreenIds.LoginContract.rememberMe)
+                    .accessibilityIdentifier(LoginIds.rememberMe)
                 Button("Sign in") {
                     inProgress = true
                     Task {
@@ -37,19 +37,19 @@ struct SwiftUILoginView: View {
                     }
                 }
                 .disabled(email.isEmpty || password.isEmpty || inProgress)
-                .accessibilityIdentifier(ScreenIds.LoginContract.submit)
+                .accessibilityIdentifier(LoginIds.submit)
             }
             switch outcome {
             case let .signedIn(greeting, signedInAt):
                 Section {
-                    Text(greeting).accessibilityIdentifier(ScreenIds.LoginContract.greeting)
-                    Text(signedInAt).accessibilityIdentifier(ScreenIds.LoginContract.signedInAt)
+                    Text(greeting).accessibilityIdentifier(LoginIds.greeting)
+                    Text(signedInAt).accessibilityIdentifier(LoginIds.signedInAt)
                 }
             case let .error(message):
                 Section {
                     Text(message)
                         .foregroundColor(.red)
-                        .accessibilityIdentifier(ScreenIds.LoginContract.error)
+                        .accessibilityIdentifier(LoginIds.error)
                 }
             case nil:
                 EmptyView()
