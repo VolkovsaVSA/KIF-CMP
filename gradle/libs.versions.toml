@@ -1,7 +1,7 @@
 # Versions the framework is compiled against. They are the minimum supported versions:
 # Gradle resolves the consumer's newer versions when the consumer uses them.
 [versions]
-kifcmp = "0.1.0"
+kifcmp = "0.1.1"
 
 kotlin = "2.2.10"
 agp = "9.2.1"

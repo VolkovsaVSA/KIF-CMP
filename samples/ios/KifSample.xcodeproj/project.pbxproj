@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		21D59DCE0D2EFC50C4D47233 /* SwiftUILoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5507509C077654FBB124C1D7 /* SwiftUILoginView.swift */; };
+		28253244FF00506B0A8F7CD1 /* CookbookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03947AF678F1A915EF2E234B /* CookbookTests.swift */; };
 		338D9A78B97BBCAF15E71791 /* LoginDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4747BBA6AA2586CC8C37E54F /* LoginDependencies.swift */; };
 		4D9EB54EC8F4FFF1D39EFE03 /* LoginRobot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F024679D663EDF4446B6FCE3 /* LoginRobot.swift */; };
 		637AC043E9B6C243996DD502 /* SwiftUILoginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 833ECF7D1B87D36ED50946B6 /* SwiftUILoginTests.swift */; };
@@ -31,6 +32,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		03947AF678F1A915EF2E234B /* CookbookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookbookTests.swift; sourceTree = "<group>"; };
 		4747BBA6AA2586CC8C37E54F /* LoginDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginDependencies.swift; sourceTree = "<group>"; };
 		5507509C077654FBB124C1D7 /* SwiftUILoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUILoginView.swift; sourceTree = "<group>"; };
 		73208606D59BA6BC435A6381 /* KIF-CMP */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "KIF-CMP"; path = ../..; sourceTree = SOURCE_ROOT; };
@@ -95,6 +97,7 @@
 		D9D3F158FF353F274E975045 /* KifSampleAppTests */ = {
 			isa = PBXGroup;
 			children = (
+				03947AF678F1A915EF2E234B /* CookbookTests.swift */,
 				C367FF68BD3FD7EB280631F9 /* LoginFixture.swift */,
 				F024679D663EDF4446B6FCE3 /* LoginRobot.swift */,
 				833ECF7D1B87D36ED50946B6 /* SwiftUILoginTests.swift */,
@@ -212,6 +215,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				28253244FF00506B0A8F7CD1 /* CookbookTests.swift in Sources */,
 				9459AC79DAD7610DA4F9F57A /* KifContracts.swift in Sources */,
 				AD2EBCBBAA86393947B7A08D /* LoginFixture.swift in Sources */,
 				4D9EB54EC8F4FFF1D39EFE03 /* LoginRobot.swift in Sources */,

@@ -2,6 +2,7 @@ package io.github.kifcmp.compose
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.BasicText
@@ -43,7 +44,8 @@ private fun FormScreen() {
         delay(300)
         showDelayed = true
     }
-    Column {
+    // Android 15+ draws the test activity edge to edge: touches under the status bar are lost.
+    Column(modifier = Modifier.padding(top = 64.dp)) {
         BasicTextField(value = name, onValueChange = { name = it }, modifier = Modifier.testTag(Form.name.value))
         BasicText(
             text = "Submit",

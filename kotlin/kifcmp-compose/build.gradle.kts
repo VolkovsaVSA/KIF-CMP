@@ -42,6 +42,9 @@ kotlin {
             api(kif.androidx.test.ext.junit)
             // Registers the empty ComponentActivity that runComposeUiTest launches.
             api(kif.androidx.compose.ui.test.manifest)
+            // Compose ui-test brings Espresso 3.5.0, which calls InputManager.getInstance().
+            // Recent Android versions (seen on API 37) no longer have it, so every test fails there.
+            api(kif.androidx.espresso.core)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

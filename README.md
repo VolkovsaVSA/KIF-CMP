@@ -41,7 +41,7 @@ minimum is stated.
 | Jetpack Compose (Android) | 1.9.3 | not verified below 1.9.3 |
 | Android Gradle Plugin | 9.2.1 | not verified below 9.2.1 |
 | Gradle | 9.6.1 | 9.x, required by AGP 9 |
-| Android | emulator API 33, Robolectric SDK 35 | minSdk 24 |
+| Android | emulators API 33 and 37, Robolectric SDK 35 | minSdk 24 |
 | iOS | simulators 26.5 and 27.3 | deployment target 16.0 (older simulators not verified) |
 | Xcode | 27.3 | Swift tools 5.9 |
 | KIF | 4.2.0 | 4.2.0 |
@@ -50,6 +50,9 @@ The Android KMP modules use `com.android.library` next to `org.jetbrains.kotlin.
 this requires `android.builtInKotlin=false` and `android.newDsl=false` in `gradle.properties`.
 
 ## How to use it, step by step
+
+**Writing tests: the full guide with all commands and recipes** —
+[English](docs/WRITING_TESTS.md), [Русский](docs/WRITING_TESTS.ru.md). Below is a short version.
 
 The idea is the same as in KIF: the test shows one screen by itself, finds elements by identifier, acts and
 checks the result. There is no need to walk through the app to reach the screen.
@@ -226,7 +229,7 @@ To keep CI unchanged while the framework is a local checkout, include it only wh
 
 ### Swift Package Manager
 
-Add the package `https://github.com/VolkovsaVSA/KIF-CMP` (version `0.1.0`) to the Xcode project and link
+Add the package `https://github.com/VolkovsaVSA/KIF-CMP` (version `0.1.1`) to the Xcode project and link
 `KIFCMPSwiftUI` or `KIFCMPUIKit` **only to a unit test target that has a host application** (`TEST_HOST`).
 Never link them to the app target: KIF uses private API and links XCTest.
 
@@ -390,6 +393,7 @@ Verified on the iOS 26.5 and 27.3 simulators:
 
 - elements with `.accessibilityIdentifier`: `Button`, `TextField`, `SecureField`, `Toggle`, `Text`;
 - buttons inside `List` rows, rows that are on screen;
+- sheets (`.sheet`) and `NavigationStack` pushes: touches wait until the transition ends;
 - swipe actions through the documented hook: expose the action with `.accessibilityAction(named:)`
   and call `driver.performAccessibilityAction(named:on:)`.
 
@@ -398,8 +402,8 @@ Not supported or not verified:
 - elements without an accessibility representation, custom `Canvas` drawing;
 - gestures (`DragGesture`, long press menus, pinch) — `driver.drag(_:by:)` synthesizes touches, but it is not
   verified on SwiftUI; use `.accessibilityAction(named:)` as a test hook instead;
-- off-screen rows of lazy containers (no automatic scrolling);
-- navigation transitions, sheets and alerts are only as reliable as their accessibility tree;
+- off-screen rows of lazy containers: no automatic scrolling, see the [guide](docs/WRITING_TESTS.md#scroll-to-an-element);
+- system alerts and full-screen covers;
 - `ViewInspector` is not used: it inspects the view structure and cannot tap a rendered screen.
 
 Other iOS details:
@@ -431,6 +435,9 @@ Other iOS details:
 - Robolectric is a fast local mode, not a device check. Instrumented tests run in the app process on a
   device or emulator: faster than UI Automator, but not as fast as unit tests.
 - Robolectric for SDK 37 needs Java 21; pin `sdk=35` in `robolectric.properties` when tests run on Java 17.
+- Apps that target SDK 35+ draw edge to edge on Android 15+. An element under the status bar or another
+  system bar counts as displayed but does not receive taps: the screen has to apply window insets. When a
+  test shows a part of a screen without them, add a top padding in `setContent`.
 - Fragments need `FragmentScenario` from the app; `runKifViewTest` launches activities.
 
 ## Publishing status

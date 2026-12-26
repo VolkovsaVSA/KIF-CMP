@@ -91,7 +91,7 @@ public final class KifUIKitDriver: KifDriver {
     }
 
     public func tap(_ id: KifId, file: StaticString, line: UInt) throws {
-        let target = try element(id, file: file, line: line)
+        let target = try touchableElement(id, file: file, line: line)
         guard let window = target.hostView.window else {
             throw KifError.failure("'\(id)' is not in a window", file: file, line: line)
         }
@@ -191,7 +191,7 @@ public final class KifUIKitDriver: KifDriver {
 
     /// Drags from the center of the element by `offset` points with synthesized touches.
     public func drag(_ id: KifId, by offset: CGVector, steps: UInt = 10, file: StaticString = #filePath, line: UInt = #line) throws {
-        let target = try element(id, file: file, line: line)
+        let target = try touchableElement(id, file: file, line: line)
         guard let window = target.hostView.window else {
             throw KifError.failure("'\(id)' is not in a window", file: file, line: line)
         }
@@ -202,6 +202,25 @@ public final class KifUIKitDriver: KifDriver {
     }
 
     // MARK: - Private
+
+    /// UIKit drops touches while a sheet, a modal screen or a navigation push is animating, although
+    /// the new content is already displayed. Waits for the transition to end, then looks the element
+    /// up again: it may have moved or disappeared.
+    private func touchableElement(_ id: KifId, file: StaticString, line: UInt) throws -> KifElement {
+        _ = try element(id, file: file, line: line)
+        try wait.until("the screen transition to finish before touching '\(id)'", file: file, line: line) {
+            windows().compactMap(\.rootViewController).contains(where: KifUIKitDriver.isInTransition) ? nil : true
+        }
+        return try element(id, file: file, line: line)
+    }
+
+    private static func isInTransition(_ controller: UIViewController) -> Bool {
+        if controller.isBeingPresented || controller.isBeingDismissed || controller.transitionCoordinator != nil {
+            return true
+        }
+        if let presented = controller.presentedViewController, isInTransition(presented) { return true }
+        return controller.children.contains(where: isInTransition)
+    }
 
     private func check(_ id: KifId, _ what: String, file: StaticString, line: UInt, predicate: (KifElement) -> Bool) throws {
         try wait.until("'\(id)' to be \(what)", file: file, line: line) { () -> Bool? in

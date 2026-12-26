@@ -3,6 +3,21 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [0.1.1] - 2026-12-26
+
+### Added
+
+- Guide to writing tests, in English and Russian: `docs/WRITING_TESTS.md`, `docs/WRITING_TESTS.ru.md`.
+- `CookbookTest.kt` and `CookbookTests.swift` in the samples: the recipes of the guide as real tests.
+
+### Fixed
+
+- `KIFCMPUIKit`: `tap` and `drag` were lost while a sheet or a navigation push was animating. The driver now
+  waits until the transition ends.
+- `kifcmp-compose`: Android tests failed on API 37 with `NoSuchMethodException: InputManager.getInstance`.
+  The module now requires Espresso 3.7.0 instead of 3.5.0 that Compose ui-test brings.
+- Android View sample: the form no longer hides under the system bars on Android 15+.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

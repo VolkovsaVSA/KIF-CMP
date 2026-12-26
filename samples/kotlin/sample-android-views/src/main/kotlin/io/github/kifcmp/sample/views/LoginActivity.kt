@@ -9,6 +9,7 @@ import android.text.TextWatcher
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.Switch
 import android.widget.TextView
@@ -97,6 +98,12 @@ class LoginActivity : Activity() {
                 orientation = LinearLayout.VERTICAL
                 setPadding(48, 48, 48, 48)
                 listOf(email, password, rememberMe, submit, greeting, signedInAt, error).forEach(::addView)
+            }.let { form ->
+                // Android 15+ draws edge to edge: keep the form out of the system bars.
+                FrameLayout(this).apply {
+                    fitsSystemWindows = true
+                    addView(form)
+                }
             },
         )
     }
