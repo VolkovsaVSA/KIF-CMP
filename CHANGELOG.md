@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [0.1.2] - 2026-12-26
+
+### Added
+
+- The Kotlin modules and the Gradle plugin are published to Maven Central.
+
 ## [0.1.1] - 2026-12-26
 
 ### Added

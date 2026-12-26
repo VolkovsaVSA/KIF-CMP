@@ -18,9 +18,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    publishing {
-        singleVariant("release")
-    }
 }
 
 dependencies {
@@ -28,14 +25,4 @@ dependencies {
     api(kif.androidx.espresso.core)
     api(kif.androidx.test.core)
     api(kif.androidx.test.ext.junit)
-}
-
-afterEvaluate {
-    extensions.configure<PublishingExtension> {
-        publications {
-            create<MavenPublication>("release") {
-                from(components["release"])
-            }
-        }
-    }
 }

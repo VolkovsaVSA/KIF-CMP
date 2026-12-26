@@ -1,7 +1,7 @@
 # Versions the framework is compiled against. They are the minimum supported versions:
 # Gradle resolves the consumer's newer versions when the consumer uses them.
 [versions]
-kifcmp = "0.1.1"
+kifcmp = "0.1.2"
 
 kotlin = "2.2.10"
 agp = "9.2.1"
@@ -20,6 +20,7 @@ androidxTestRunner = "1.7.0"
 androidxTestExtJunit = "1.3.0"
 espresso = "3.7.0"
 robolectric = "4.18.1"
+mavenPublish = "0.37.0"
 
 androidCompileSdk = "37"
 androidMinSdk = "24"
@@ -55,3 +56,4 @@ compose-mp = { id = "org.jetbrains.compose", version.ref = "composeMp" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 android-application = { id = "com.android.application", version.ref = "agp" }
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }

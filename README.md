@@ -26,8 +26,15 @@ from other apps and other scenarios that leave the process. KIF-CMP does not rep
 | `KIFCMPUIKit` | Swift (iOS) | `KifUIKitDriver`, `KifScreenHost`, `KifTestCase` (uses KIF). |
 | `KIFCMPSwiftUI` | Swift (iOS) | Hosting of SwiftUI views for `KifUIKitDriver`. |
 
-Connect only what you need: a Compose-only project needs `kifcmp-compose`; an iOS-only project needs the
-Swift package.
+Connect only what you need:
+
+| Your tests | What to connect |
+| --- | --- |
+| Compose Multiplatform or Android Compose screens | `kifcmp-compose` |
+| Android View screens | `kifcmp-espresso` |
+| SwiftUI or UIKit screens | the Swift package |
+| Swift tests, with identifiers declared in Kotlin | the Swift package and the Gradle plugin |
+| Dependencies from Koin, network through Ktor | plus `kifcmp-koin`, `kifcmp-ktor` |
 
 ### Versions
 
@@ -187,28 +194,21 @@ the fakes (see the samples).
 
 ## Installation
 
-The Swift package is available by its Git URL. The Kotlin artifacts are not published to a Maven repository
-yet: connect them from a checkout.
+| Part | Where it comes from |
+| --- | --- |
+| Kotlin modules and the Gradle plugin | Maven Central |
+| Swift package | Swift Package Manager, by the Git URL |
 
 ### Gradle
 
-`settings.gradle.kts`:
-
-```kotlin
-pluginManagement {
-    includeBuild("../KIF-CMP/gradle-plugin")   // only for the Swift identifiers generator
-}
-includeBuild("../KIF-CMP/kotlin")               // substitutes io.github.volkovsavsa.kifcmp:*
-```
-
-Test dependencies (versions are not needed while the build is included):
+Test dependencies:
 
 ```kotlin
 kotlin {
     sourceSets {
         commonTest.dependencies {
-            implementation("io.github.volkovsavsa.kifcmp:kifcmp-compose")
-            implementation("io.github.volkovsavsa.kifcmp:kifcmp-koin")   // optional
+            implementation("io.github.volkovsavsa.kifcmp:kifcmp-compose:0.1.2")
+            implementation("io.github.volkovsavsa.kifcmp:kifcmp-koin:0.1.2")   // optional
         }
         androidUnitTest.dependencies {
             implementation("org.robolectric:robolectric:4.18.1")        // optional local mode
@@ -222,21 +222,37 @@ android {
 }
 ```
 
-For Android Views: `androidTestImplementation("io.github.volkovsavsa.kifcmp:kifcmp-espresso")`.
+For an Android module without Compose Multiplatform:
+`androidTestImplementation("io.github.volkovsavsa.kifcmp:kifcmp-compose:0.1.2")`.
 
-To keep CI unchanged while the framework is a local checkout, include it only when the checkout exists
-(for example, read its path from `local.properties` in `settings.gradle.kts`).
+For Android Views: `androidTestImplementation("io.github.volkovsavsa.kifcmp:kifcmp-espresso:0.1.2")`.
+
+The build needs `mavenCentral()` in `dependencyResolutionManagement`, and also in `pluginManagement` when it
+uses the Swift identifiers generator.
+
+To work with a checkout of the framework instead of the published version, add to `settings.gradle.kts`:
+
+```kotlin
+pluginManagement {
+    includeBuild("../KIF-CMP/gradle-plugin")
+}
+includeBuild("../KIF-CMP/kotlin")               // substitutes io.github.volkovsavsa.kifcmp:*
+```
 
 ### Swift Package Manager
 
-Add the package `https://github.com/VolkovsaVSA/KIF-CMP` (version `0.1.1`) to the Xcode project and link
+Add the package `https://github.com/VolkovsaVSA/KIF-CMP` (version `0.1.2`) to the Xcode project and link
 `KIFCMPSwiftUI` or `KIFCMPUIKit` **only to a unit test target that has a host application** (`TEST_HOST`).
 Never link them to the app target: KIF uses private API and links XCTest.
 
 ### Swift identifiers
 
+Optional. The Gradle plugin reads the identifiers declared in Kotlin and writes a Swift file with the same
+constants, so that both platforms use one list. It is a build tool, similar to R.swift: tests never call it, and
+it is published separately from the framework. Projects without Swift tests do not need it.
+
 ```kotlin
-plugins { id("io.github.volkovsavsa.kifcmp.contracts") }
+plugins { id("io.github.volkovsavsa.kifcmp.contracts") version "0.1.2" }
 
 kifContracts {
     sources.from("src/commonMain/kotlin/com/example/LoginContract.kt")
@@ -249,7 +265,8 @@ kifContracts {
 }
 ```
 
-`./gradlew generateKifSwiftContracts`. Identifier values must be string literals.
+Run `./gradlew generateKifSwiftContracts` after changing the identifiers and add the generated file to the test
+target once. Identifier values must be string literals.
 
 ## First test for each kind of screen
 
@@ -440,24 +457,11 @@ Other iOS details:
   test shows a part of a screen without them, add a top padding in `setContent`.
 - Fragments need `FragmentScenario` from the app; `runKifViewTest` launches activities.
 
-## Publishing status
-
-The Swift package is released by Git tags. Not published yet:
-
-- Maven Central: a verified `io.github.volkovsavsa` namespace, a Sonatype token, a GPG signing key and
-  POM metadata (license, developers, SCM) in the build; then `./gradlew -p kotlin publishToMavenCentral`
-  with a publishing plugin (for example `com.vanniktech.maven.publish`).
-- Gradle plugin: the Gradle Plugin Portal account and `com.gradle.plugin-publish`, or publishing to Maven
-  Central with the plugin marker.
-- CocoaPods: a podspec with `KIF` as a dependency and the `pod trunk` account.
-
-Until then use `includeBuild` for Gradle, or `./gradlew -p kotlin publishToMavenLocal`.
-
 ## Samples
 
 `samples/` implements one login scenario four times (Compose Multiplatform, Android Views, UIKit, SwiftUI)
 with one Kotlin contract, one Kotlin robot and one Swift robot. The sample builds connect the framework
-exactly as a consumer does.
+from the sources with `includeBuild`.
 
 ## License
 
