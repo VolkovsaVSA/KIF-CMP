@@ -3,11 +3,14 @@ package io.github.kifcmp.sample.login
 import io.github.kifcmp.compose.KifTestCase
 import io.github.kifcmp.compose.runKifComposeTest
 import io.github.kifcmp.koin.koin
+import io.github.kifcmp.sample.contract.LoginContract
 import io.github.kifcmp.sample.robots.LoginRobot
 import org.koin.dsl.module
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
 
 /** Runs on the iOS simulator, on Android under Robolectric and on an Android device. */
 class LoginScreenTest : KifTestCase() {
@@ -54,5 +57,17 @@ class LoginScreenTest : KifTestCase() {
             .enterCredentials("ann@example.test", "secret")
             .submit()
             .assertGreeting("Ann")
+    }
+
+    @Test
+    fun submitButtonHasSizeAndAppearsInTime() = runKifComposeTest {
+        setContent { LoginScreen(fixture.dependencies) }
+
+        driver.assertAppearsWithin(LoginContract.submit, limit = 5.seconds)
+        val frame = driver.frame(LoginContract.submit)
+        assertTrue(frame.width > 0f)
+        assertTrue(frame.height > 0f)
+        driver.assertSize(LoginContract.submit, width = frame.width, height = frame.height)
+        driver.assertPosition(LoginContract.submit, x = frame.x, y = frame.y)
     }
 }

@@ -46,6 +46,7 @@ import io.github.kifcmp.core.fakes.KifNetworkStub
 import io.github.kifcmp.sample.contract.LoginContract
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
@@ -138,6 +139,18 @@ class CookbookTest : KifTestCase() {
 
         driver.typeText(LoginContract.password, "secret")
         driver.assertTextEquals(LoginContract.password, "\u2022".repeat(6))
+    }
+
+    @Test
+    fun measuresSizePositionAndAppearanceTime() = runKifComposeTest {
+        setContent { LoginScreen(LoginTestFixture().dependencies) }
+
+        val elapsed = driver.measureAppearance(LoginContract.submit)
+        driver.assertAppearsWithin(LoginContract.submit, limit = 5.seconds)
+        assertTrue(elapsed >= kotlin.time.Duration.ZERO)
+        val frame = driver.frame(LoginContract.submit)
+        driver.assertSize(LoginContract.submit, width = frame.width, height = frame.height)
+        driver.assertPosition(LoginContract.submit, x = frame.x, y = frame.y)
     }
 
     @Test

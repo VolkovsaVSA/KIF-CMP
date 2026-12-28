@@ -11,10 +11,13 @@ import io.github.kifcmp.sample.login.KtorAuthApi
 import io.github.kifcmp.sample.login.LoginDependencies
 import io.github.kifcmp.sample.login.LoginNavigator
 import io.github.kifcmp.sample.login.SessionStore
+import io.github.kifcmp.sample.contract.LoginContract
 import io.github.kifcmp.sample.robots.LoginRobot
 import io.ktor.client.HttpClient
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.time.Duration.Companion.seconds
 import org.junit.runner.RunWith
 
 /**
@@ -78,5 +81,19 @@ class LoginActivityTest {
             .enterCredentials("ann@example.test", "wrong")
             .submit()
             .assertError("Wrong email or password")
+    }
+
+    @Test
+    fun submitButtonHasSizeAndAppearsInTime() = runKifViewTest<LoginActivity>(
+        overrides = {
+            replace("SampleServices.login", get = { SampleServices.login }, set = { SampleServices.login = it }, value = fakes)
+        },
+    ) {
+        driver.assertAppearsWithin(LoginContract.submit, limit = 5.seconds)
+        val frame = driver.frame(LoginContract.submit)
+        assertTrue(frame.width > 0f)
+        assertTrue(frame.height > 0f)
+        driver.assertSize(LoginContract.submit, width = frame.width, height = frame.height)
+        driver.assertPosition(LoginContract.submit, x = frame.x, y = frame.y)
     }
 }

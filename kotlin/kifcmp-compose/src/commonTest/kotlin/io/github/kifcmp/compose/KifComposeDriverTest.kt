@@ -25,6 +25,7 @@ import kotlin.test.Test
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 private object Form : KifScreenContract("form") {
     val name = id("name")
@@ -90,6 +91,18 @@ class KifComposeDriverTest : KifTestCase() {
 
         driver.waitForVisible(Form.delayed)
         driver.assertNotVisible(Form.greeting)
+    }
+
+    @Test
+    fun readsSizeAndAppearanceTime() = runKifComposeTest {
+        setContent { FormScreen() }
+
+        driver.assertSize(Form.agree, width = 100f, height = 40f)
+        val frame = driver.frame(Form.agree)
+        driver.assertPosition(Form.agree, x = frame.x, y = frame.y)
+
+        val elapsed = driver.assertAppearsWithin(Form.delayed, limit = 2.seconds)
+        assertTrue(elapsed.isPositive() || elapsed == kotlin.time.Duration.ZERO)
     }
 
     @Test

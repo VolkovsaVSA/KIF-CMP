@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [0.3.0] - 2026-12-28
+
+### Added
+
+- `frame`, `assertSize` and `assertPosition`: element bounds in iOS points or Android dp.
+- `measureAppearance` and `assertAppearsWithin`: time until an element is displayed, and a failure when it is late.
+
 ## [0.2.0] - 2026-12-26
 
 ### Removed

@@ -221,6 +221,13 @@ enum Ids {
 | Неактивен | `assertEnabled(id, enabled = false)` | `assertEnabled(id, false)` |
 | Включён | `assertChecked(id)` | `assertChecked(id)` |
 | Выключен | `assertChecked(id, checked = false)` | `assertChecked(id, false)` |
+| Размер | `assertSize(id, width = 228f, height = 220f)` | `assertSize(id, width: 228, height: 220)` |
+| Положение | `assertPosition(id, x = 16f, y = 120f)` | `assertPosition(id, x: 16, y: 120)` |
+| Рамка | `frame(id)` | `frame(id)` |
+| Появился не позже срока | `assertAppearsWithin(id, 2.seconds)` | `assertAppearsWithin(id, 2)` |
+| Время появления | `measureAppearance(id)` | `measureAppearance(id)` |
+
+Размер и положение задаются в пунктах iOS или dp Android. `assertAppearsWithin` падает, если элемент не появился до срока, и возвращает время появления. `measureAppearance` только измеряет это время.
 
 ### Ожидание
 
@@ -439,6 +446,28 @@ composeTest.onNodeWithText("Open").performClick()
 ### Поле пароля
 
 В Compose проверка текста видит точки, а не пароль. Проверяйте то, что ушло в заглушку сервера.
+
+### Размер, положение и время появления
+
+```kotlin
+val elapsed = driver.measureAppearance(LoginContract.submit)
+driver.assertAppearsWithin(LoginContract.submit, 5.seconds)
+
+val frame = driver.frame(LoginContract.submit)
+driver.assertSize(LoginContract.submit, width = frame.width, height = frame.height)
+driver.assertPosition(LoginContract.submit, x = frame.x, y = frame.y)
+```
+
+```swift
+let elapsed = try driver.measureAppearance(LoginKifIds.submit)
+try driver.assertAppearsWithin(LoginKifIds.submit, 5)
+
+let frame = try driver.frame(LoginKifIds.submit)
+try driver.assertSize(LoginKifIds.submit, width: frame.width, height: frame.height)
+try driver.assertPosition(LoginKifIds.submit, x: frame.x, y: frame.y)
+```
+
+Размер и положение — в пунктах iOS или dp Android. Если известны точные значения из макета, подставьте их вместо `frame`. Время — настенные часы, включая ожидание драйвера.
 
 ## 9. Что и как проверять
 

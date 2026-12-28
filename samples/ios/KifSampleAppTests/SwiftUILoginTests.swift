@@ -45,6 +45,17 @@ final class SwiftUILoginTests: KifTestCase {
         try driver.assertTextEquals(LoginKifIds.email, "bob@example.test")
     }
 
+    func testSubmitButtonSizeAndAppearance() throws {
+        try show(SwiftUILoginView(dependencies: fixture.dependencies))
+
+        try driver.assertAppearsWithin(LoginKifIds.submit, 5)
+        let frame = try driver.frame(LoginKifIds.submit)
+        XCTAssertGreaterThan(frame.width, 0)
+        XCTAssertGreaterThan(frame.height, 0)
+        try driver.assertSize(LoginKifIds.submit, width: frame.width, height: frame.height)
+        try driver.assertPosition(LoginKifIds.submit, x: frame.x, y: frame.y)
+    }
+
     func testSwipeActionThroughAccessibilityHook() throws {
         try show(SwiftUILoginView(dependencies: fixture.dependencies))
         let row = KifId("login.recentAccount.ann@example.test")

@@ -81,6 +81,18 @@ final class CookbookTests: KifTestCase {
         try driver.assertEnabled(Screen.submit)
     }
 
+    func testSizePositionAndAppearanceTime() throws {
+        try show(SheetScreen())
+
+        _ = try driver.measureAppearance(Ids.open)
+        try driver.assertAppearsWithin(Ids.open, 5)
+        let frame = try driver.frame(Ids.open)
+        XCTAssertGreaterThan(frame.width, 0)
+        XCTAssertGreaterThan(frame.height, 0)
+        try driver.assertSize(Ids.open, width: frame.width, height: frame.height)
+        try driver.assertPosition(Ids.open, x: frame.x, y: frame.y)
+    }
+
     func testMissingElementListsDisplayedIdentifiers() throws {
         try show(SheetScreen())
 

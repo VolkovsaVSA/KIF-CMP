@@ -51,4 +51,42 @@ public interface KifDriver {
 
     /** Toggle state of a switch, checkbox or other two-state element. */
     public fun assertChecked(id: KifId, checked: Boolean = true)
+
+    /** Frame of the displayed element, in points on iOS and dp on Android. */
+    public fun frame(id: KifId): KifFrame
+
+    /** Width and height match [width] and [height] within [tolerance]. */
+    public fun assertSize(id: KifId, width: Float, height: Float, tolerance: Float = 1f) {
+        waitUntil("'$id' to be ${width}x$height") {
+            val frame = frame(id)
+            frame.width.near(width, tolerance) && frame.height.near(height, tolerance)
+        }
+    }
+
+    /** Top-left corner matches [x] and [y] within [tolerance]. */
+    public fun assertPosition(id: KifId, x: Float, y: Float, tolerance: Float = 1f) {
+        waitUntil("'$id' to be at ($x, $y)") {
+            val frame = frame(id)
+            frame.x.near(x, tolerance) && frame.y.near(y, tolerance)
+        }
+    }
+
+    /**
+     * Waits until [id] is displayed and returns how long that took.
+     * The clock is wall time, including the waits the driver already does.
+     */
+    public fun measureAppearance(id: KifId, timeout: Duration = wait.timeout): Duration {
+        val start = kotlin.time.TimeSource.Monotonic.markNow()
+        waitForVisible(id, timeout)
+        return start.elapsedNow()
+    }
+
+    /**
+     * Fails when [id] is not displayed within [limit]. Returns the time until it appeared.
+     */
+    public fun assertAppearsWithin(id: KifId, limit: Duration): Duration =
+        measureAppearance(id, timeout = limit)
 }
+
+private fun Float.near(expected: Float, tolerance: Float): Boolean =
+    kotlin.math.abs(this - expected) <= tolerance

@@ -93,7 +93,7 @@ checks the result. There is no need to walk through the app to reach the screen.
    | Purpose | Commands |
    | --- | --- |
    | Actions | `tap`, `typeText`, `replaceText`, `clearText` |
-   | Checks | `assertVisible`, `assertNotVisible`, `assertTextEquals`, `assertTextContains`, `assertEnabled`, `assertChecked` |
+   | Checks | `assertVisible`, `assertNotVisible`, `assertTextEquals`, `assertTextContains`, `assertEnabled`, `assertChecked`, `assertSize`, `assertPosition`, `assertAppearsWithin`, `measureAppearance` |
    | Waiting | `waitForVisible`, `waitForAbsent`, `waitUntil("description") { condition }` |
 
    Do not add sleeps: every command waits by itself, 5 seconds by default.
@@ -209,8 +209,8 @@ Test dependencies:
 kotlin {
     sourceSets {
         commonTest.dependencies {
-            implementation("io.github.volkovsavsa.kifcmp:kifcmp-compose:0.2.0")
-            implementation("io.github.volkovsavsa.kifcmp:kifcmp-koin:0.2.0")   // optional
+            implementation("io.github.volkovsavsa.kifcmp:kifcmp-compose:0.3.0")
+            implementation("io.github.volkovsavsa.kifcmp:kifcmp-koin:0.3.0")   // optional
         }
         androidUnitTest.dependencies {
             implementation("org.robolectric:robolectric:4.18.1")        // optional local mode
@@ -225,9 +225,9 @@ android {
 ```
 
 For an Android module without Compose Multiplatform:
-`androidTestImplementation("io.github.volkovsavsa.kifcmp:kifcmp-compose:0.2.0")`.
+`androidTestImplementation("io.github.volkovsavsa.kifcmp:kifcmp-compose:0.3.0")`.
 
-For Android Views: `androidTestImplementation("io.github.volkovsavsa.kifcmp:kifcmp-espresso:0.2.0")`.
+For Android Views: `androidTestImplementation("io.github.volkovsavsa.kifcmp:kifcmp-espresso:0.3.0")`.
 
 The build needs `mavenCentral()` in `dependencyResolutionManagement`.
 
@@ -239,7 +239,7 @@ includeBuild("../KIF-CMP/kotlin")               // substitutes io.github.volkovs
 
 ### Swift Package Manager
 
-Add the package `https://github.com/VolkovsaVSA/KIF-CMP` (version `0.2.0`) to the Xcode project and link
+Add the package `https://github.com/VolkovsaVSA/KIF-CMP` (version `0.3.0`) to the Xcode project and link
 `KIFCMPSwiftUI` or `KIFCMPUIKit` **only to a unit test target that has a host application** (`TEST_HOST`).
 Never link them to the app target: KIF uses private API and links XCTest.
 

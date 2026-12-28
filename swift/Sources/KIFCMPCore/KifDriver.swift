@@ -29,6 +29,9 @@ public protocol KifDriver: AnyObject {
     func assertTextContains(_ id: KifId, _ text: String, file: StaticString, line: UInt) throws
     func assertEnabled(_ id: KifId, _ enabled: Bool, file: StaticString, line: UInt) throws
     func assertChecked(_ id: KifId, _ checked: Bool, file: StaticString, line: UInt) throws
+
+    /// Frame of the displayed element, in points.
+    func frame(_ id: KifId, file: StaticString, line: UInt) throws -> KifFrame
 }
 
 public extension KifDriver {
@@ -88,6 +91,63 @@ public extension KifDriver {
 
     func assertChecked(_ id: KifId, _ checked: Bool = true, file: StaticString = #filePath, line: UInt = #line) throws {
         try assertChecked(id, checked, file: file, line: line)
+    }
+
+    func frame(_ id: KifId, file: StaticString = #filePath, line: UInt = #line) throws -> KifFrame {
+        try frame(id, file: file, line: line)
+    }
+
+    /// Width and height match within `tolerance` points.
+    func assertSize(
+        _ id: KifId,
+        width: CGFloat,
+        height: CGFloat,
+        tolerance: CGFloat = 1,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) throws {
+        try waitUntil("'\(id)' to be \(width)x\(height)", file: file, line: line) {
+            guard let frame = try? frame(id, file: file, line: line) else { return false }
+            return abs(frame.width - width) <= tolerance && abs(frame.height - height) <= tolerance
+        }
+    }
+
+    /// Top-left corner matches within `tolerance` points.
+    func assertPosition(
+        _ id: KifId,
+        x: CGFloat,
+        y: CGFloat,
+        tolerance: CGFloat = 1,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) throws {
+        try waitUntil("'\(id)' to be at (\(x), \(y))", file: file, line: line) {
+            guard let frame = try? frame(id, file: file, line: line) else { return false }
+            return abs(frame.x - x) <= tolerance && abs(frame.y - y) <= tolerance
+        }
+    }
+
+    /// Waits until `id` is displayed and returns how long that took, in seconds.
+    func measureAppearance(
+        _ id: KifId,
+        timeout: TimeInterval? = nil,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) throws -> TimeInterval {
+        let start = Date()
+        try waitForVisible(id, timeout: timeout, file: file, line: line)
+        return Date().timeIntervalSince(start)
+    }
+
+    /// Fails when `id` is not displayed within `limit` seconds. Returns the time until it appeared.
+    @discardableResult
+    func assertAppearsWithin(
+        _ id: KifId,
+        _ limit: TimeInterval,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) throws -> TimeInterval {
+        try measureAppearance(id, timeout: limit, file: file, line: line)
     }
 }
 

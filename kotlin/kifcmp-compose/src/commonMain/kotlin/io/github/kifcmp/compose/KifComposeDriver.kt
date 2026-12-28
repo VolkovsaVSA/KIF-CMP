@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import io.github.kifcmp.contract.KifId
 import io.github.kifcmp.core.KifDriver
+import io.github.kifcmp.core.KifFrame
 import io.github.kifcmp.core.KifTimeoutException
 import io.github.kifcmp.core.KifWait
 import kotlin.time.Duration
@@ -102,6 +103,20 @@ public class KifComposeDriver(
 
     override fun assertChecked(id: KifId, checked: Boolean) {
         awaitMatch(id, if (checked) isOn() else isOff(), if (checked) "checked" else "unchecked")
+    }
+
+    override fun frame(id: KifId): KifFrame {
+        waitForVisible(id)
+        val bounds = composeTest.onNode(idMatcher(id), useUnmergedTree).fetchSemanticsNode().boundsInRoot
+        val density = composeTest.density
+        return with(density) {
+            KifFrame(
+                x = bounds.left.toDp().value,
+                y = bounds.top.toDp().value,
+                width = bounds.width.toDp().value,
+                height = bounds.height.toDp().value,
+            )
+        }
     }
 
     private fun visibleNode(id: KifId): SemanticsNodeInteraction {

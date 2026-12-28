@@ -19,6 +19,7 @@ import androidx.test.espresso.matcher.ViewMatchers.isNotChecked
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import io.github.kifcmp.contract.KifId
 import io.github.kifcmp.core.KifDriver
+import io.github.kifcmp.core.KifFrame
 import io.github.kifcmp.core.KifWait
 import io.github.kifcmp.core.until
 import org.hamcrest.Matcher
@@ -89,6 +90,24 @@ public class KifEspressoDriver(override val wait: KifWait = KifWait()) : KifDriv
 
     override fun assertChecked(id: KifId, checked: Boolean) {
         awaitMatch(id, if (checked) isChecked() else isNotChecked(), if (checked) "checked" else "unchecked")
+    }
+
+    override fun frame(id: KifId): KifFrame {
+        waitForVisible(id)
+        var frame: KifFrame? = null
+        onView(withKifId(id)).check { view, missing ->
+            if (view == null) throw AssertionError("'$id' is not displayed", missing)
+            val location = IntArray(2)
+            view.getLocationOnScreen(location)
+            val density = view.resources.displayMetrics.density
+            frame = KifFrame(
+                x = location[0] / density,
+                y = location[1] / density,
+                width = view.width / density,
+                height = view.height / density,
+            )
+        }
+        return checkNotNull(frame)
     }
 
     private fun visible(id: KifId): ViewInteraction {

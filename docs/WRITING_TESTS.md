@@ -220,6 +220,13 @@ There is no need to tap a field before `typeText`. Use `tap` to change a switch.
 | Disabled | `assertEnabled(id, enabled = false)` | `assertEnabled(id, false)` |
 | Switched on | `assertChecked(id)` | `assertChecked(id)` |
 | Switched off | `assertChecked(id, checked = false)` | `assertChecked(id, false)` |
+| Size | `assertSize(id, width = 228f, height = 220f)` | `assertSize(id, width: 228, height: 220)` |
+| Position | `assertPosition(id, x = 16f, y = 120f)` | `assertPosition(id, x: 16, y: 120)` |
+| Frame | `frame(id)` | `frame(id)` |
+| Appears within a limit | `assertAppearsWithin(id, 2.seconds)` | `assertAppearsWithin(id, 2)` |
+| Appearance time | `measureAppearance(id)` | `measureAppearance(id)` |
+
+Size and position are in iOS points or Android dp. `assertAppearsWithin` fails when the element is not displayed before the limit and returns the elapsed time. `measureAppearance` only measures that time.
 
 ### Waiting
 
@@ -439,6 +446,28 @@ A fallback: the test breaks when the text or the language changes. Prefer adding
 ### Password field
 
 In Compose a text check sees bullets, not the password. Check what the server stub received.
+
+### Size, position and appearance time
+
+```kotlin
+val elapsed = driver.measureAppearance(LoginContract.submit)
+driver.assertAppearsWithin(LoginContract.submit, 5.seconds)
+
+val frame = driver.frame(LoginContract.submit)
+driver.assertSize(LoginContract.submit, width = frame.width, height = frame.height)
+driver.assertPosition(LoginContract.submit, x = frame.x, y = frame.y)
+```
+
+```swift
+let elapsed = try driver.measureAppearance(LoginKifIds.submit)
+try driver.assertAppearsWithin(LoginKifIds.submit, 5)
+
+let frame = try driver.frame(LoginKifIds.submit)
+try driver.assertSize(LoginKifIds.submit, width: frame.width, height: frame.height)
+try driver.assertPosition(LoginKifIds.submit, x: frame.x, y: frame.y)
+```
+
+Size and position are in iOS points or Android dp. When the layout has known values, pass those instead of `frame`. Time is wall clock, including the waits the driver already does.
 
 ## 9. What to check and how
 

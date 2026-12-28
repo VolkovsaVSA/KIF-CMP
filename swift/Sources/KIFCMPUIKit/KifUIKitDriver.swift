@@ -90,6 +90,12 @@ public final class KifUIKitDriver: KifDriver {
         try wait.until(description, timeout: timeout, file: file, line: line) { condition() ? true : nil }
     }
 
+    public func frame(_ id: KifId, file: StaticString, line: UInt) throws -> KifFrame {
+        let target = try element(id, file: file, line: line)
+        let rect = target.screenFrame
+        return KifFrame(x: rect.minX, y: rect.minY, width: rect.width, height: rect.height)
+    }
+
     public func tap(_ id: KifId, file: StaticString, line: UInt) throws {
         let target = try touchableElement(id, file: file, line: line)
         guard let window = target.hostView.window else {
